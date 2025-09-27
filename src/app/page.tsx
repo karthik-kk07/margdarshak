@@ -48,7 +48,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:max-w-none mt-12">
-              <Card className="text-center">
+              <Card className="text-center shadow-md hover:shadow-xl hover:-translate-y-2 transition-transform duration-300">
                 <CardHeader>
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <User className="h-8 w-8 text-primary" />
@@ -59,7 +59,7 @@ export default function Home() {
                   <p className="text-muted-foreground">Share your educational background, skills, and career aspirations to create a comprehensive learner profile.</p>
                 </CardContent>
               </Card>
-              <Card className="text-center">
+              <Card className="text-center shadow-md hover:shadow-xl hover:-translate-y-2 transition-transform duration-300">
                 <CardHeader>
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <Briefcase className="h-8 w-8 text-primary" />
@@ -70,7 +70,7 @@ export default function Home() {
                   <p className="text-muted-foreground">Our adaptive quizzes measure your aptitude, interests, and digital skills to understand your unique strengths.</p>
                 </CardContent>
               </Card>
-              <Card className="text-center">
+              <Card className="text-center shadow-md hover:shadow-xl hover:-translate-y-2 transition-transform duration-300">
                 <CardHeader>
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <Compass className="h-8 w-8 text-primary" />
@@ -94,7 +94,7 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
-              <Card>
+              <Card className="shadow-md hover:shadow-xl hover:-translate-y-2 transition-transform duration-300">
                 <CardHeader className="items-center">
                   <Building className="h-10 w-10 text-accent mb-2" />
                   <CardTitle>For Employers</CardTitle>
@@ -110,7 +110,7 @@ export default function Home() {
                   </Button>
                 </div>
               </Card>
-              <Card>
+              <Card className="shadow-md hover:shadow-xl hover:-translate-y-2 transition-transform duration-300">
                 <CardHeader className="items-center">
                   <BarChart className="h-10 w-10 text-accent mb-2" />
                   <CardTitle>For Policymakers</CardTitle>
