@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Briefcase, User, Compass, Building, BarChart } from "lucide-react";
+import { MargdarshakLogo } from "@/components/MargdarshakLogo";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
@@ -27,7 +28,7 @@ export default function Home() {
           )}
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 p-4 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter">MARGDARSHAK</h1>
+            <MargdarshakLogo className="justify-center text-4xl md:text-6xl [&>span]:text-4xl [&>span]:md:text-6xl" />
             <p className="text-lg md:text-2xl max-w-2xl mx-auto">Your Compass to a Brighter Future</p>
             <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
               <Link href="/start">Find Your Career Path</Link>
