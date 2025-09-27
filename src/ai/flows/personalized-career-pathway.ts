@@ -8,7 +8,7 @@
  * - PersonalizedCareerPathwayOutput - The return type for the personalizedCareerPathway function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, gemini25flash} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PersonalizedCareerPathwayInputSchema = z.object({
@@ -65,6 +65,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedCareerPathwayPrompt',
   input: {schema: PersonalizedCareerPathwayInputSchema},
   output: {schema: PersonalizedCareerPathwayOutputSchema},
+  model: gemini25flash,
   prompt: `You are an expert career counselor in India specializing in recommending personalized career pathways based on learner profiles and skills assessment results. Your recommendations must be aligned with the Indian National Skills Qualifications Framework (NSQF).
 
   Given the following information about the learner:
