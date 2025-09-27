@@ -1,20 +1,19 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Search, User } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { MargdarshakLogo } from './MargdarshakLogo';
-import { Input } from './ui/input';
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
+      <div className="container flex h-16 items-center">
         <Link href="/" className="flex items-center gap-2 mr-6" prefetch={false}>
-          <MargdarshakLogo className="h-8 w-auto text-primary" />
+          <MargdarshakLogo className="h-6 w-auto text-primary" />
         </Link>
         
-        <nav className="ml-auto hidden md:flex gap-4 sm:gap-6 items-center">
-          <Button variant="ghost">Employer Login</Button>
+        <nav className="ml-auto hidden md:flex gap-2 sm:gap-4 items-center">
+          <Button variant="ghost">For Employers</Button>
           <Button asChild>
             <Link href="/start">Get Started</Link>
           </Button>
@@ -40,7 +39,7 @@ export function Header() {
                 Get Started
               </Link>
               <Link href="#" className="hover:text-foreground/80" prefetch={false}>
-                Employer Login
+                For Employers
               </Link>
             </nav>
           </SheetContent>

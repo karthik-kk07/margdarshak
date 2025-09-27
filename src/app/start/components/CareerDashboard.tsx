@@ -43,7 +43,7 @@ export default function CareerDashboard({ data, onReset }: CareerDashboardProps)
             </div>
             <div className="space-y-8">
                 {data.careerPathways.map((pathway, index) => (
-                    <Card key={index} className="overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <Card key={index} className="overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
                         <CardHeader className="bg-secondary/50 p-6">
                             <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
                                 <div className="flex-1">
@@ -56,7 +56,7 @@ export default function CareerDashboard({ data, onReset }: CareerDashboardProps)
                                         </div>
                                     </div>
                                 </div>
-                                {index === 0 && <Badge variant="default" className="bg-accent text-accent-foreground self-start md:self-center">Top Match</Badge>}
+                                {index === 0 && <Badge variant="default" className="bg-blue-500 text-white self-start md:self-center">Top Match</Badge>}
                             </div>
                         </CardHeader>
                         <CardContent className="p-6">
@@ -85,7 +85,7 @@ export default function CareerDashboard({ data, onReset }: CareerDashboardProps)
                                     <div className="space-y-2">
                                         {pathway.trainingRecommendations.map((rec, rIndex) => (
                                             <Link href={rec.courseUrl} target="_blank" rel="noopener noreferrer" key={rIndex} className="block group">
-                                              <Card className="bg-background/50 group-hover:bg-accent/10 transition-colors">
+                                              <Card className="bg-background/50 group-hover:bg-accent transition-colors">
                                                 <CardContent className="p-4 flex items-center justify-between">
                                                   <p className="font-medium text-foreground group-hover:text-primary">{rec.courseName}</p>
                                                   <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors"/>

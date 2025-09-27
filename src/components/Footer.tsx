@@ -3,8 +3,8 @@ import { MargdarshakLogo } from "./MargdarshakLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t bg-secondary/50">
-      <div className="container flex flex-col items-center justify-between gap-4 py-6 md:flex-row">
+    <footer className="border-t bg-background">
+      <div className="container flex flex-col items-center justify-between gap-4 py-8 md:flex-row">
         <div className="flex items-center gap-2">
            <MargdarshakLogo className="h-6 w-auto text-muted-foreground" />
         </div>

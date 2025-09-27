@@ -9,25 +9,26 @@ export default function Home() {
 
   return (
     <div className="flex-1 w-full bg-background text-foreground">
-      <section
-        className="relative w-full h-[60vh] flex items-center justify-center text-center bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage?.imageUrl})` }}
-      >
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-white">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-gradient-to-r from-orange-400 to-green-400 text-transparent bg-clip-text">
+      <section className="py-20 md:py-32">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-gradient-blue">
             MARGDARSHAK
           </h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-muted-foreground">
             A Simple Path to Your Future Career
           </p>
+          <div className="mt-8">
+            <Button size="lg" asChild>
+              <Link href="/start">Get Started Now</Link>
+            </Button>
+          </div>
         </div>
       </section>
-
-      <section className="py-16 md:py-24">
+      
+      <section className="py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+            <Card>
               <CardHeader>
                 <CardTitle>Build Your Profile</CardTitle>
                 <CardDescription>Tell us about your education and aspirations.</CardDescription>
@@ -36,7 +37,7 @@ export default function Home() {
                 <p>Create a comprehensive profile that serves as the foundation for your personalized career recommendations.</p>
               </CardContent>
             </Card>
-            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+            <Card>
               <CardHeader>
                 <CardTitle>Take Assessments</CardTitle>
                 <CardDescription>Discover your unique strengths and interests.</CardDescription>
@@ -45,7 +46,7 @@ export default function Home() {
                 <p>Engage in tailored assessments that evaluate your aptitude, interests, and digital literacy.</p>
               </CardContent>
             </Card>
-            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+            <Card>
               <CardHeader>
                 <CardTitle>Discover Pathways</CardTitle>
                 <CardDescription>Receive AI-powered career guidance.</CardDescription>
@@ -55,15 +56,10 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
-          <div className="text-center mt-12">
-            <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link href="/start">Get Started Now</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
-       <section className="py-16 md:py-24 bg-secondary">
+       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold">For Every Stakeholder in the Ecosystem</h2>
@@ -72,7 +68,7 @@ export default function Home() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 mt-12">
-            <Card className="bg-background border-accent/20">
+            <Card className='bg-secondary/50'>
               <CardHeader>
                 <CardTitle>Employers</CardTitle>
               </CardHeader>
@@ -80,7 +76,7 @@ export default function Home() {
                 <p>Access a pool of skilled candidates whose qualifications are aligned with national standards. Streamline your recruitment process and find the right talent for your organization.</p>
               </CardContent>
             </Card>
-            <Card className="bg-background border-accent/20">
+            <Card className='bg-secondary/50'>
               <CardHeader>
                 <CardTitle>Policymakers</CardTitle>
               </CardHeader>

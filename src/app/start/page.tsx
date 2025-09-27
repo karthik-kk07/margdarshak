@@ -9,8 +9,6 @@ import type { AssessmentFormValues } from './schema';
 import { Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
 
 export default function StartPage() {
   const [result, setResult] = useState<PersonalizedCareerPathwayOutput | null>(null);
@@ -113,14 +111,10 @@ export default function StartPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-secondary/50">
-      <Header />
-      <main className="flex-1 py-8 md:py-12">
-        <div className="container">
-          {renderContent()}
-        </div>
-      </main>
-      <Footer />
+    <div className="flex-1 py-8 md:py-12 bg-secondary/50">
+      <div className="container">
+        {renderContent()}
+      </div>
     </div>
   );
 }
