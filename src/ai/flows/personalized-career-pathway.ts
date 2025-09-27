@@ -35,11 +35,11 @@ const PersonalizedCareerPathwayOutputSchema = z.object({
               courseUrl: z
                 .string()
                 .describe(
-                  'A real, valid, and publicly accessible URL to a free online course from sources like Skill India Digital (https://www.skillindiadigital.gov.in/home/free-courses). Do not use placeholders.'
+                  'A URL to a relevant online course from sources like Skill India Digital. Placeholders are acceptable if a real URL is not found.'
                 ),
             })
           )
-          .describe('Recommended training courses for the career pathway with real links.'),
+          .describe('Recommended training courses for the career pathway.'),
         jobMilestones: z.array(z.string()).describe('Key job milestones in the career pathway.'),
         recruitingCompanies: z
           .array(z.string())
@@ -86,7 +86,7 @@ const prompt = ai.definePrompt({
   - A list of key job milestones.
   - A list of companies that recruit for this role based on NCVT/NSQF qualifications.
   - The expected salary range for this job role in Lakhs Per Annum (e.g., "₹2.5 - 4.0 LPA").
-  - Recommended training courses. For each course, provide the course name and a real, valid, and publicly accessible URL to a FREE online course from a reputable source, prioritizing Skill India Digital (https://www.skillindiadigital.gov.in/home/free-courses). Do not use placeholder URLs.
+  - Recommended training courses. For each course, provide the course name and a URL to a relevant free online course from a reputable source like Skill India Digital. If a real link is unavailable, you can use a placeholder.
 
   Make sure to align the recommendations with the learner's aspirations and capabilities.
   Format the response as a JSON object that conforms to the PersonalizedCareerPathwayOutputSchema schema.
@@ -100,7 +100,15 @@ const personalizedCareerPathwayFlow = ai.defineFlow(
     outputSchema: PersonalizedCareerPathwayOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+        const {output} = await prompt(input);
+        if (!output) {
+          return { careerPathways: [] };
+        }
+        return output;
+      } catch (error) {
+        console.error('Error in personalizedCareerPathwayFlow:', error);
+        return { careerPathways: [] };
+      }
   }
 );

@@ -51,7 +51,7 @@ export default function StartPage() {
       
       const response = await getCareerPathway(input);
       if (!response || !response.careerPathways || response.careerPathways.length === 0) {
-        setError('We could not generate a career pathway based on your inputs. Please try adjusting your answers.');
+        setError('We could not generate a career pathway based on your inputs. Please try adjusting your answers or try again.');
       } else {
         setResult(response);
       }
