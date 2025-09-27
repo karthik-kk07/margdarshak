@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A happy white dog sitting against a pink background.",
-      "imageUrl": "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "happy dog"
+      "description": "An abstract image of colorful light trails, representing pathways and opportunities.",
+      "imageUrl": "https://images.unsplash.com/photo-1534033333343-243b3b414392?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "career pathways"
     }
   ]
 }

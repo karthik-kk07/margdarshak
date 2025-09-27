@@ -1,90 +1,96 @@
-import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Badge } from "@/components/ui/badge";
-import { MargdarshakLogo } from "@/components/MargdarshakLogo";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
 
   return (
-    <div className="flex flex-col items-center justify-center w-full px-4 py-8 md:py-12">
-      <div className="w-full max-w-6xl">
+    <div className="flex-1 w-full bg-background text-foreground">
+      <section
+        className="relative w-full h-[60vh] flex items-center justify-center text-center bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroImage?.imageUrl})` }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-white">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter bg-gradient-to-r from-orange-400 to-green-400 text-transparent bg-clip-text">
+            MARGDARSHAK
+          </h1>
+          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+            A Simple Path to Your Future Career
+          </p>
+        </div>
+      </section>
 
-        <section className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-6">
-              <Badge variant="outline" className="font-semibold border-gray-300">
-                <span className="mr-2 h-2 w-2 rounded-full bg-gray-400"></span>
-                National Skills & Career Guidance
-              </Badge>
-              <h1 className="text-5xl font-bold tracking-tighter">MARGDARSHAK</h1>
-              <p className="text-lg text-muted-foreground">
-                Create your profile, assess your skills, and receive AI-guided, NSQF-aligned pathways to training and jobs.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="bg-green-100 text-green-800 text-sm font-medium me-2 px-3 py-1.5 rounded-full">63 Skills</span>
-                  <span className="bg-blue-100 text-blue-800 text-sm font-medium me-2 px-3 py-1.5 rounded-full">36 States & UTs</span>
-                </div>
-                <Button size="lg" asChild className="text-white bg-gradient-purple-orange hover:opacity-90 transition-opacity">
-                  <Link href="/start">Register / Take Assessment</Link>
-                </Button>
-              </div>
-            </div>
-            <div className="flex items-center justify-center">
-              {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt={heroImage.description}
-                  width={400}
-                  height={400}
-                  className="rounded-2xl object-cover"
-                  priority
-                  data-ai-hint={heroImage.imageHint}
-                />
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section className="flex justify-center gap-4 my-8">
-          <Button variant="outline" size="lg" className="bg-white">Explore Opportunities</Button>
-          <Button variant="outline" size="lg" className="bg-white">View Demo Dashboard</Button>
-        </section>
-
-        <section className="text-center py-12">
-          <h2 className="text-4xl font-bold tracking-tighter mb-10">Building a Skilled India</h2>
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="p-8 text-center border-t-4 border-pink-500 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <CardContent className="space-y-4">
-                <h3 className="text-2xl font-semibold">Citizen Centric</h3>
-                <p className="text-muted-foreground">
-                  Designed to meet the skilling needs of India's diverse and aspirational population.
-                </p>
+            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+              <CardHeader>
+                <CardTitle>Build Your Profile</CardTitle>
+                <CardDescription>Tell us about your education and aspirations.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p>Create a comprehensive profile that serves as the foundation for your personalized career recommendations.</p>
               </CardContent>
             </Card>
-            <Card className="p-8 text-center border-t-4 border-blue-500 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <CardContent className="space-y-4">
-                <h3 className="text-2xl font-semibold">Career Focused</h3>
-                <p className="text-muted-foreground">
-                  Offering industry-relevant courses and apprenticeships aligned to NSQF.
-                </p>
+            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+              <CardHeader>
+                <CardTitle>Take Assessments</CardTitle>
+                <CardDescription>Discover your unique strengths and interests.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p>Engage in tailored assessments that evaluate your aptitude, interests, and digital literacy.</p>
               </CardContent>
             </Card>
-            <Card className="p-8 text-center border-t-4 border-green-500 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <CardContent className="space-y-4">
-                <h3 className="text-2xl font-semibold">Multilingual</h3>
-                <p className="text-muted-foreground">
-                  Explore the platform in multiple Indian languages for inclusive access.
-                </p>
+            <Card className="bg-secondary border-primary/20 hover:border-primary transition-colors duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+              <CardHeader>
+                <CardTitle>Discover Pathways</CardTitle>
+                <CardDescription>Receive AI-powered career guidance.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p>Get a list of NSQF-aligned career pathways, complete with job milestones and training resources.</p>
               </CardContent>
             </Card>
           </div>
-        </section>
-      </div>
+          <div className="text-center mt-12">
+            <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+              <Link href="/start">Get Started Now</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+       <section className="py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold">For Every Stakeholder in the Ecosystem</h2>
+            <p className="mt-4 text-muted-foreground">
+              MARGDARSHAK provides valuable insights for employers to find skilled talent and for policymakers to shape effective skill development strategies.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 mt-12">
+            <Card className="bg-background border-accent/20">
+              <CardHeader>
+                <CardTitle>Employers</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>Access a pool of skilled candidates whose qualifications are aligned with national standards. Streamline your recruitment process and find the right talent for your organization.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-background border-accent/20">
+              <CardHeader>
+                <CardTitle>Policymakers</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>Gain data-driven insights into the national skills landscape. Understand the effectiveness of training programs and make informed decisions to foster a robust and future-ready workforce.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -12,16 +12,11 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2 mr-6" prefetch={false}>
           <MargdarshakLogo className="h-8 w-auto text-primary" />
         </Link>
-
-        <div className="relative flex-1 max-w-md hidden md:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder="Search skills & jobs..." className="pl-10" />
-        </div>
         
         <nav className="ml-auto hidden md:flex gap-4 sm:gap-6 items-center">
           <Button variant="ghost">Employer Login</Button>
           <Button asChild>
-            <Link href="/start">Candidate Login</Link>
+            <Link href="/start">Get Started</Link>
           </Button>
         </nav>
         
@@ -42,7 +37,7 @@ export function Header() {
                 <MargdarshakLogo className="h-8 w-auto text-primary" />
               </Link>
               <Link href="/start" className="hover:text-foreground/80" prefetch={false}>
-                Candidate Login
+                Get Started
               </Link>
               <Link href="#" className="hover:text-foreground/80" prefetch={false}>
                 Employer Login
