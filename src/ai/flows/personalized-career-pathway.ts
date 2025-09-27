@@ -23,14 +23,18 @@ const PersonalizedCareerPathwayInputSchema = z.object({
 export type PersonalizedCareerPathwayInput = z.infer<typeof PersonalizedCareerPathwayInputSchema>;
 
 const PersonalizedCareerPathwayOutputSchema = z.object({
-  careerPathways: z.array(
-    z.object({
-      careerName: z.string().describe('The name of the career pathway.'),
-      nsqfLevel: z.number().describe('The NSQF level of the career pathway.'),
-      trainingRecommendations: z.array(z.string()).describe('Recommended training courses for the career pathway.'),
-      jobMilestones: z.array(z.string()).describe('Key job milestones in the career pathway.'),
-    })
-  ).describe('A list of personalized career pathways for the learner.'),
+  careerPathways: z
+    .array(
+      z.object({
+        careerName: z.string().describe('The name of the career pathway.'),
+        nsqfLevel: z.number().describe('The NSQF level of the career pathway.'),
+        trainingRecommendations: z
+          .array(z.string())
+          .describe('Recommended training courses for the career pathway.'),
+        jobMilestones: z.array(z.string()).describe('Key job milestones in the career pathway.'),
+      })
+    )
+    .describe('A list of personalized career pathways for the learner.'),
 });
 export type PersonalizedCareerPathwayOutput = z.infer<typeof PersonalizedCareerPathwayOutputSchema>;
 
@@ -44,7 +48,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedCareerPathwayPrompt',
   input: {schema: PersonalizedCareerPathwayInputSchema},
   output: {schema: PersonalizedCareerPathwayOutputSchema},
-  prompt: `You are an expert career counselor specializing in recommending personalized career pathways based on learner profiles and skills assessment results.
+  prompt: `You are an expert career counselor specializing in recommending personalized career pathways based on learner profiles and skills assessment results. Your recommendations should be aligned with the Indian National Skills Qualifications Framework (NSQF).
 
   Given the following information about the learner:
   Educational Background: {{{educationalBackground}}}
@@ -55,7 +59,11 @@ const prompt = ai.definePrompt({
   Interest Assessment Results: {{{interestResults}}}
   Digital Skills Assessment Results: {{{digitalSkillsResults}}}
 
-  Recommend a list of personalized career pathways for the learner, including the career name, NSQF level, training recommendations, and job milestones.
+  Recommend a list of personalized career pathways for the learner, including the career name, an appropriate NSQF level for their educational background, training recommendations, and job milestones.
+  - For '8-10th', suggest entry-level vocational careers (NSQF levels 1-3).
+  - For 'Inter/diploma/ITI', suggest skilled technician or associate roles (NSQF levels 4-6).
+  - For 'B.Tech/Degree', suggest professional and specialist roles (NSQF levels 7-10).
+
   Make sure to align the recommendations with the learner's aspirations and capabilities.
   Format the response as a JSON object that conforms to the PersonalizedCareerPathwayOutputSchema schema.
   `,
