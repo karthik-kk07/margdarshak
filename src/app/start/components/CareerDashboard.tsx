@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, Briefcase, CheckCircle, GraduationCap, Map, Star, DollarSign, Building, ExternalLink } from 'lucide-react';
+import { BookOpen, Briefcase, CheckCircle, GraduationCap, Map, Star, IndianRupee, Building, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
 interface CareerDashboardProps {
@@ -51,7 +51,7 @@ export default function CareerDashboard({ data, onReset }: CareerDashboardProps)
                                     <div className="flex items-center gap-4 mt-2">
                                         <Badge variant="outline">NSQF Level: {pathway.nsqfLevel}</Badge>
                                         <div className="flex items-center text-sm text-muted-foreground">
-                                            <DollarSign className="w-4 h-4 mr-1 text-green-600"/>
+                                            <IndianRupee className="w-4 h-4 mr-1 text-green-600"/>
                                             <span className="font-semibold">{pathway.expectedSalary}</span>
                                         </div>
                                     </div>
